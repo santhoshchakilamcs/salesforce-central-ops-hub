@@ -2,9 +2,7 @@
 
 A Salesforce DX project that gives cross-functional teams one central
 place to ask for work, see where it stands, and find the systems it
-touches. Built as a personal project; it is not deployed to any live
-org and is not used by any real company.
-
+touches.
 ## What it does
 
 - **Operations Request** (`Operations_Request__c`) — a request for work
