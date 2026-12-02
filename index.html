@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central Ops Hub — a Salesforce app for shared-tool requests</title>
+<meta name="description" content="Central Ops Hub is a Salesforce DX app where cross-functional teams file, route, and track requests for work on a shared tool, with priority scoring, integration health checks, and a Lightning queue component.">
+<style>
+  :root { --blue:#0176d3; --ink:#1b2a3a; --muted:#5a6b7c; --line:#dfe7ef; --bg:#f6f9fc; --card:#ffffff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:var(--bg); line-height:1.6; }
+  a { color:var(--blue); }
+  .wrap { max-width:880px; margin:0 auto; padding:0 20px; }
+  header { background:#0b1e33; color:#fff; padding:18px 0; }
+  header .wrap { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+  header h1 { font-size:20px; margin:0; }
+  header h1 span { color:#7cc4f5; }
+  header a { color:#cfe6fb; text-decoration:none; font-size:14px; }
+  header a:hover { text-decoration:underline; }
+  .hero { padding:56px 0 40px; }
+  .hero h2 { font-size:36px; line-height:1.2; margin:0 0 12px; }
+  .hero p.lede { font-size:19px; color:var(--muted); margin:0 0 24px; max-width:640px; }
+  .btn { display:inline-block; background:var(--blue); color:#fff; padding:10px 18px; border-radius:6px; text-decoration:none; font-weight:600; margin-right:10px; }
+  .btn.ghost { background:#fff; color:var(--blue); border:1px solid var(--blue); }
+  section { padding:32px 0; }
+  h3 { font-size:24px; margin:0 0 8px; }
+  .sub { color:var(--muted); margin:0 0 20px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:18px 20px; }
+  .card h4 { margin:0 0 6px; font-size:17px; }
+  .card p { margin:0; color:var(--muted); font-size:15px; }
+  .steps { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .step { background:var(--card); border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-weight:600; font-size:14px; }
+  .arrow { color:var(--muted); }
+  table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--line); border-radius:10px; overflow:hidden; font-size:15px; }
+  th, td { text-align:left; padding:10px 14px; border-bottom:1px solid var(--line); vertical-align:top; }
+  tr:last-child td { border-bottom:none; }
+  th { background:#eef4fa; }
+  code { background:#eef2f6; padding:2px 6px; border-radius:4px; font-size:14px; }
+  pre { background:#0b1e33; color:#d7e9fa; padding:16px 18px; border-radius:10px; overflow-x:auto; font-size:14px; line-height:1.5; }
+  pre code { background:none; padding:0; color:inherit; }
+  .note { background:#fff8e1; border:1px solid #f0d48a; border-radius:10px; padding:14px 18px; font-size:15px; }
+  footer { border-top:1px solid var(--line); padding:28px 0 40px; color:var(--muted); font-size:14px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Central Ops Hub <span>// Salesforce</span></h1>
+    <a href="https://github.com/santhoshchakilamcs/salesforce-central-ops-hub">View on GitHub</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <h2>One place for every request on a shared tool.</h2>
+    <p class="lede">Central Ops Hub is a Salesforce DX app where cross-functional teams file requests for work, see where each one stands, and find the outside systems it touches. Requests get routed, scored, and queued automatically, so triage starts from a sorted list instead of a chat thread.</p>
+    <a class="btn" href="https://github.com/santhoshchakilamcs/salesforce-central-ops-hub">Get the code</a>
+    <a class="btn ghost" href="https://github.com/santhoshchakilamcs/salesforce-central-ops-hub/blob/main/docs/design.md">Read the design doc</a>
+  </div>
+
+  <section>
+    <h3>The problem</h3>
+    <p class="sub">When a shared tool needs work, the ask usually lives in a chat message or a spreadsheet row. There is no owner, no status, and no record of what was decided, so the same request gets asked twice and the urgent one waits behind the loud one.</p>
+    <div class="grid">
+      <div class="card"><h4>Requests, not threads</h4><p>Every ask becomes an Operations Request with a type, a priority, a due date, and an owner. Status is visible to everyone.</p></div>
+      <div class="card"><h4>Routing, not guessing</h4><p>A trigger routes each new request to a department from its type, so it lands with the right team without a human dispatcher.</p></div>
+      <div class="card"><h4>Scoring, not loudness</h4><p>Each request gets a 0&ndash;100 priority score from priority, business value, and due-date urgency. The queue is already sorted when a triager opens it.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h3>What it does</h3>
+    <div class="grid">
+      <div class="card"><h4>Operations Request</h4><p>13 fields, a seven-state workflow, 3 validation rules, and 2 list views. Only the transitions in the service class are allowed.</p></div>
+      <div class="card"><h4>Automatic routing &amp; scoring</h4><p>Before-insert logic sets the routed department and computes the priority score, and re-scores when a request changes.</p></div>
+      <div class="card"><h4>Team &amp; Integration</h4><p>Teams that own work, and the outside systems the hub connects to. Each integration gets a health label: Healthy, Stale, Outdated, Never Synced, or Not Live.</p></div>
+      <div class="card"><h4>Request queue</h4><p>The <code>opsRequestQueue</code> Lightning Web Component lists open requests most urgent first, with a status filter and a count of work by status.</p></div>
+      <div class="card"><h4>Guardrails</h4><p>A new request cannot have a past due date, effort estimates cannot be negative, and a request cannot close without resolution notes.</p></div>
+      <div class="card"><h4>Design, documented</h4><p><code>docs/design.md</code> covers the user research, the object model and flows, and the change-management plan for moving teams onto the hub.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h3>How a request flows</h3>
+    <div class="steps">
+      <span class="step">New</span><span class="arrow">&rarr;</span>
+      <span class="step">Triaged</span><span class="arrow">&rarr;</span>
+      <span class="step">In Design</span><span class="arrow">&rarr;</span>
+      <span class="step">In Development</span><span class="arrow">&rarr;</span>
+      <span class="step">In Review</span><span class="arrow">&rarr;</span>
+      <span class="step">Deployed</span><span class="arrow">&rarr;</span>
+      <span class="step">Closed</span>
+    </div>
+    <p class="sub" style="margin-top:14px;">Skipping a step, for example New straight to Deployed, is blocked by the trigger.</p>
+  </section>
+
+  <section>
+    <h3>Object model</h3>
+    <table>
+      <tr><th>Object</th><th>What it holds</th></tr>
+      <tr><td><code>Operations_Request__c</code></td><td>13 fields: type, priority, status, business value, due date, effort, resolution notes, requester, owning team, related integration, routed department, priority score.</td></tr>
+      <tr><td><code>Team__c</code></td><td>4 fields: department, team lead, Slack channel, active flag.</td></tr>
+      <tr><td><code>Integration__c</code></td><td>6 fields: system name, integration type, status, endpoint URL, owner team, last sync.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h3>Deploy it</h3>
+    <p class="sub">You need the Salesforce CLI (<code>sf</code>) and a free Developer Edition org. No credit card, no paid org.</p>
+    <pre><code># 1. Log in to the org from the CLI (opens a browser window).
+sf org login web --alias centralops
+
+# 2. Deploy everything in this project.
+sf project deploy start --target-org centralops
+
+# 3. Open the org and find "Central Ops Hub" in the App Launcher.
+sf org open --target-org centralops</code></pre>
+    <p>Full steps, including the scratch-org path, are in the <a href="https://github.com/santhoshchakilamcs/salesforce-central-ops-hub">README</a>.</p>
+  </section>
+
+  <section>
+    <h3>Tests</h3>
+    <p>31 Apex test methods across 4 test classes cover routing for every request type, the priority-score math (including overdue and blank-field cases), every allowed and blocked status transition, the validation rules, integration health at each threshold, and the queue controller&rsquo;s queries.</p>
+    <div class="note">The tests have not been executed yet &mdash; no Salesforce org was available where the project was built. Run them after deploying to confirm they pass: <code>sf apex test run --target-org centralops --code-coverage --result-format human</code></div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Central Ops Hub is a personal project by <a href="https://github.com/santhoshchakilamcs">Santhosh Chakilam</a>, built with Salesforce DX, Apex, and Lightning Web Components. Source: <a href="https://github.com/santhoshchakilamcs/salesforce-central-ops-hub">github.com/santhoshchakilamcs/salesforce-central-ops-hub</a></p>
+  </div>
+</footer>
+</body>
+</html>
