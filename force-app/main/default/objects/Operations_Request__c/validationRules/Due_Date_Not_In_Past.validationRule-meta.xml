@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <active>true</active>
+    <description>A new request cannot ask for work by a date that has already passed.</description>
+    <errorConditionFormula>AND(ISNEW(), NOT(ISBLANK(Due_Date__c)), Due_Date__c &lt; TODAY())</errorConditionFormula>
+    <errorDisplayField>Due_Date__c</errorDisplayField>
+    <errorMessage>Due date cannot be in the past for a new request.</errorMessage>
+    <fullName>Due_Date_Not_In_Past</fullName>
+</ValidationRule>

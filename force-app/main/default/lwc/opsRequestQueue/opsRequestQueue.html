@@ -1,0 +1,41 @@
+<template>
+    <lightning-card title="Operations Request Queue" icon-name="standard:task">
+        <div class="slds-p-horizontal_medium">
+            <lightning-combobox
+                label="Show"
+                value={statusFilter}
+                options={filterOptions}
+                onchange={handleFilterChange}>
+            </lightning-combobox>
+        </div>
+
+        <template if:true={summary}>
+            <div class="slds-p-horizontal_medium slds-p-vertical_small summary-strip">
+                <template for:each={summary} for:item="row">
+                    <span key={row.status} class="slds-badge slds-m-right_x-small">
+                        {row.status}: {row.requestCount}
+                    </span>
+                </template>
+            </div>
+        </template>
+
+        <template if:true={rows}>
+            <lightning-datatable
+                key-field="Id"
+                data={rows}
+                columns={columns}
+                hide-checkbox-column>
+            </lightning-datatable>
+        </template>
+
+        <template if:true={isEmpty}>
+            <p class="slds-p-around_medium">No requests match this filter.</p>
+        </template>
+
+        <template if:true={error}>
+            <p class="slds-p-around_medium slds-text-color_error">
+                Could not load the queue. Try refreshing the page.
+            </p>
+        </template>
+    </lightning-card>
+</template>

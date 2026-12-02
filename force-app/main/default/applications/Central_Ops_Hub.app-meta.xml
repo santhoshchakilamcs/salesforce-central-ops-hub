@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <defaultLandingTab>standard-Home</defaultLandingTab>
+    <description>One place where cross-functional teams ask for work, see where it stands, and find the systems it touches.</description>
+    <formFactors>Large</formFactors>
+    <label>Central Ops Hub</label>
+    <navType>Standard</navType>
+    <tabs>standard-Home</tabs>
+    <tabs>Operations_Request__c</tabs>
+    <tabs>Team__c</tabs>
+    <tabs>Integration__c</tabs>
+    <uiType>Lightning</uiType>
+</CustomApplication>

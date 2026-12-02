@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Related_Integration__c</fullName>
+    <description>The outside system integration this request relates to, if any.</description>
+    <label>Related Integration</label>
+    <referenceTo>Integration__c</referenceTo>
+    <relationshipLabel>Operations Requests</relationshipLabel>
+    <relationshipName>Operations_Requests</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>

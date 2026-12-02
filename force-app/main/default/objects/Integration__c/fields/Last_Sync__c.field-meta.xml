@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Last_Sync__c</fullName>
+    <description>When data last flowed successfully through this integration. Updated by the owning team or an integration job; drives the health check in IntegrationService.</description>
+    <label>Last Sync</label>
+    <required>false</required>
+    <type>DateTime</type>
+</CustomField>

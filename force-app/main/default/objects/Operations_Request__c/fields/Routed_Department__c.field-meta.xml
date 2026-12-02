@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Routed_Department__c</fullName>
+    <description>Department this request was routed to on creation, based on request type (Feature Request to Product, Bug / Issue and Integration to Engineering, Data Request to Data, everything else to Operations). Set by the trigger.</description>
+    <label>Routed Department</label>
+    <length>40</length>
+    <required>false</required>
+    <type>Text</type>
+</CustomField>

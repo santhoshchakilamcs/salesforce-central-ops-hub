@@ -1,0 +1,4 @@
+# Salesforce DX project — local build artifacts
+.sfdx/
+.localdevserver/
+node_modules/

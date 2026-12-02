@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <deploymentStatus>Deployed</deploymentStatus>
+    <description>A request from a cross-functional team for work on the central operations hub: a feature, a fix, an integration, a process change, or a data question. Requests move through a status workflow (New to Closed) and are routed to the team that owns the work.</description>
+    <enableHistory>false</enableHistory>
+    <label>Operations Request</label>
+    <nameField>
+        <label>Request Title</label>
+        <type>Text</type>
+    </nameField>
+    <pluralLabel>Operations Requests</pluralLabel>
+    <sharingModel>ReadWrite</sharingModel>
+    <visibility>Public</visibility>
+</CustomObject>
